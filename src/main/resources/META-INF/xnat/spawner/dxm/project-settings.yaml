@@ -1,0 +1,39 @@
+#######################################################
+####  Root Project Settings Spawner Config Object  ####
+#######################################################
+
+projectSettings:
+    kind: tabs
+    name: dxmSettingsPage
+    label: Project Settings for Desktop Client
+    groups:
+        dxmProjectTabGroup: Upload Client Settings
+    contents:
+        ${projectDxmSettingsTab}
+
+#TABS
+
+projectDxmSettingsTab:
+    kind: tab
+    label: Upload Client Settings
+    group: dxmProjectTabGroup
+    contents:
+        ${dxmSettingsPanel}
+
+#PANELS
+
+dxmSettingsPanel:
+    kind: panel
+    name: dxmSettingsPanel
+    label: Settings for the XNAT Desktop Client
+    contents:
+        dxmSettingsContainer:
+            tag: div#dxm-settings
+        dxmSettingsScript:
+            tag: script|src="~/scripts/xnat/plugin/dxm/dxmSettings.js"
+    footer:
+        contents:
+            dxmSubmitButton:
+                tag: button.pull-right.default#submit-settings
+                content: Submit Settings
+
