@@ -13,11 +13,11 @@ import org.springframework.scheduling.concurrent.ThreadPoolExecutorFactoryBean;
 @ComponentScan("org.nrg.xnatx.plugins.dxm")
 @Slf4j
 public class dxmSettingsPlugin {
-    @Bean(name = "dxmSettingsThreadPoolExecutorFactoryBean")
-    public ThreadPoolExecutorFactoryBean dxmSettingsThreadPoolExecutorFactoryBean() {
-        final ThreadPoolExecutorFactoryBean tBean = new ThreadPoolExecutorFactoryBean();
-        tBean.setCorePoolSize(5);
-        tBean.setThreadNamePrefix("dxm-settings-");
-        return tBean;
-    }
+//    @Bean(name = "dxmSettingsThreadPoolExecutorFactoryBean")
+//    public ThreadPoolExecutorFactoryBean dxmSettingsThreadPoolExecutorFactoryBean() {
+//        final ThreadPoolExecutorFactoryBean tBean = new ThreadPoolExecutorFactoryBean();
+//        tBean.setCorePoolSize(5);
+//        tBean.setThreadNamePrefix("dxm-settings-");
+//        return tBean;
+//    }
 }
