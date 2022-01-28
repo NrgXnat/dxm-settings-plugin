@@ -94,9 +94,9 @@ XNAT.plugin.dxm = getObject(XNAT.plugin.dxm || {});
             offText: 'Not Required (Default)'
         },
         {
-            name: 'create-subject',
+            name: 'allow-create-subject',
             label: 'Allow Uploader to Create Subject',
-            url: '/data/config/applet/allow-create-subject',
+            url: '/data/projects/'+projectId+'/config/applet/allow-create-subject',
             default: 'true',
             element: 'switchbox',
             values: 'true|false',
@@ -157,6 +157,10 @@ XNAT.plugin.dxm = getObject(XNAT.plugin.dxm || {});
                 dicomPatientName: {
                     label: "Use DICOM Accession Num (0008,0050)",
                     value: "dicom_accession_num"
+                },
+                dicomPatientId: {
+                    label: "Use DICOM Patient ID (0010,0020)",
+                    value: "dicom_patient_id"
                 }
             }
 
