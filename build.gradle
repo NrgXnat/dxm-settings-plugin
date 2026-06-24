@@ -1,18 +1,17 @@
 buildscript {
     ext {
-        vXnat = "1.7.6"
+        vXnat = "1.10.1-SNAPSHOT"
     }
     repositories {
         mavenLocal()
         maven { url "https://plugins.gradle.org/m2" }
         mavenCentral()
-        jcenter()
         maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-release" }
         maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot" }
     }
     dependencies {
         gradleApi()
-        classpath "io.franzbecker:gradle-lombok:4.0.0"
+        classpath "io.franzbecker:gradle-lombok:5.0.0"
         classpath "org.nrg.xnat.build:xnat-data-builder:${vXnat}"
     }
 }
@@ -21,19 +20,25 @@ apply plugin: "java"
 apply plugin: "maven-publish"
 apply plugin: "eclipse"
 apply plugin: "io.franzbecker.gradle-lombok"
-apply plugin: "xnat-data-builder"
+apply plugin: "org.nrg.xnat.build.xnat-data-builder"
 
 group "org.nrg.xnatx.plugins"
 version "0.1.0-SNAPSHOT"
 
-sourceCompatibility = 1.7
-targetCompatibility = 1.7
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+lombok {
+    version = "1.18.34"
+    sha256 = "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+}
 
 repositories {
     mavenLocal()
     maven { url "https://dcm4che.org/maven2" }
     mavenCentral()
-    jcenter()
     maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-release" }
     maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot" }
 }
@@ -52,12 +57,12 @@ dependencies {
 }
 
 task sourceJar(type: Jar, dependsOn: classes) {
-    classifier "sources"
+    archiveClassifier.set("sources")
     from sourceSets.main.allSource
 }
 
 task javadocJar(type: Jar) {
-    classifier "javadoc"
+    archiveClassifier.set("javadoc")
     from javadoc.destinationDir
 }
 
